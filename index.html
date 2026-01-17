@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Frontend Helper</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <h1>AI Helper</h1>
+      <ul>
+        <li onclick="showSection('home')">Home</li>
+        <li onclick="showSection('features')">Features</li>
+        <li onclick="showSection('chat')">Chat</li>
+        <li onclick="showSection('history')">History</li>
+        <li onclick="showSection('profile')">Profile</li>
+      </ul>
+    </nav>
+
+    <!-- HOME / HERO -->
+    <section class="hero" id="home">
+      <h2>Hello <span id="username">Developer</span> 👋😊</h2>
+      <p>Your AI assistant for frontend development.</p>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="cards" id="features">
+      <div class="card">HTML Tips</div>
+      <div class="card">CSS Tricks</div>
+      <div class="card">JavaScript Help</div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="chat" id="chat">
+      <h3>Ask the AI</h3>
+      <input type="text" id="question" placeholder="Ask something..." />
+      <button onclick="askAI()">Ask</button>
+      <p id="answer"></p>
+    </section>
+
+    <section class="history" id="history" style="display: none">
+      <h3>Chat History</h3>
+
+      <p id="historyPlaceholder" style="text-align: center; opacity: 0.7">
+        Your history will be shown here.
+      </p>
+
+      <ul id="historyList"></ul>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="profile" id="profile" style="display: none">
+      <div class="profile-card">
+        <h3>User Profile</h3>
+
+        <!-- Avatar -->
+        <div class="avatar-container">
+          <img id="profileImage" src="" alt="Profile Picture" />
+        </div>
+
+        <input type="file" id="imageInput" accept="image/*" />
+
+        <!-- Profile Form -->
+        <label>Name</label>
+        <input type="text" id="profileName" placeholder="Your name" />
+
+        <label>Role</label>
+        <input type="text" id="profileRole" placeholder="Frontend Developer" />
+
+        <button onclick="saveProfile()">Save Profile</button>
+        <p id="profileMessage"></p>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
